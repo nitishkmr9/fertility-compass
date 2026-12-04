@@ -15,7 +15,7 @@ from fertility_agent.workflow import evaluate_response, make_change_summary, val
 
 @pytest.fixture
 def store(tmp_path: Path) -> LocalStore:
-    return LocalStore(tmp_path / "monitor.sqlite3", Fernet.generate_key())
+    return LocalStore(tmp_path / "monitor.sqlite3", Fernet(Fernet.generate_key()))
 
 
 def test_each_health_category_requires_explicit_consent(store: LocalStore) -> None:

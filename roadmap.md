@@ -1,3 +1,4 @@
-- [ ] Implement isolated local Python monitor: encrypted SQLite, consent/audit, RAG, safe recommendations, personas, Streamlit UI, tests.
-- [ ] Replace `/` with a polished, engaging synthetic-data monitoring dashboard preview and route metadata.
-- [ ] Document setup, clinical/privacy limitations, and Microsoft Foundry migration map; validate and commit all request changes.
+- [x] Implement isolated local Python monitor: encrypted SQLite, consent/audit, RAG, safe recommendations, personas, Streamlit UI, tests.
+- [x] Replace `/` with a polished, engaging synthetic-data monitoring dashboard preview and route metadata.
+- [x] Fix the dashboard's chart-title hydration warning and preview type errors; verify the live preview.
+- [x] Document setup, clinical/privacy limitations, and Microsoft Foundry migration map; validate and commit all request changes.

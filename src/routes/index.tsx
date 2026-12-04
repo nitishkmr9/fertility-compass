@@ -22,7 +22,7 @@ type Persona = {
   summary: string;
 };
 
-const personas: Persona[] = [
+const personas: [Persona, ...Persona[]] = [
   { id: "demo-001", name: "Alex Morgan", age: 31, initials: "AM", visits: 4, labs: 4, lastSeen: "Mar 2, 2026", amh: [2.8, 2.5, 2.4], fsh: [6.7, 6.9, 7.1], recorded: ["Profile", "Reproductive history", "Lifestyle", "Lab results"], summary: "Cycle notes and selected clinician-entered laboratory results across four visits." },
   { id: "demo-002", name: "Jordan Lee", age: 36, initials: "JL", visits: 3, labs: 0, lastSeen: "Apr 20, 2026", amh: [], fsh: [], recorded: ["Profile", "Reproductive history", "Lifestyle"], summary: "History entered across three visits; laboratory results are not shared." },
   { id: "demo-003", name: "Sam Rivera", age: 29, initials: "SR", visits: 3, labs: 0, lastSeen: "May 11, 2026", amh: [], fsh: [], recorded: ["Profile", "Lifestyle"], summary: "Self-entered lifestyle notes across three visits; no labs recorded." },
@@ -40,7 +40,12 @@ const navigation = [
 
 const categories = ["Profile", "Reproductive history", "Lifestyle", "Conditions", "Lab results", "Device data"];
 
-const guidance = [
+const guidance: [
+  { org: string; title: string; year: string; url: string },
+  { org: string; title: string; year: string; url: string },
+  { org: string; title: string; year: string; url: string },
+  { org: string; title: string; year: string; url: string },
+] = [
   { org: "ASRM", title: "Ovarian reserve testing", year: "2020", url: "https://www.asrm.org/practice-guidance/practice-committee-documents/testing-and-interpreting-measures-of-ovarian-reserve-a-committee-opinion-2020/" },
   { org: "NICE", title: "Fertility problems: assessment & treatment", year: "2026", url: "https://www.nice.org.uk/guidance/ng257" },
   { org: "WHO", title: "Infertility prevention, diagnosis & treatment", year: "2025", url: "https://www.who.int/publications/i/item/9789240115774" },
@@ -101,8 +106,8 @@ function TrendChart({ person, period }: { person: Persona; period: string }) {
         <text x="3" y="17">REPORTED VALUES · NOT RISK</text>
         <path className="chart-line-primary" d={paths.firstPath} />
         <path className="chart-line-secondary" d={paths.secondPath} />
-        {paths.first.map((point, index) => <g key={`a-${index}`}><circle className="chart-point-primary" cx={point.x} cy={point.y} r="4" /><title>{labels[index % labels.length]} · AMH {point.value} ng/mL (reported)</title></g>)}
-        {paths.second.map((point, index) => <g key={`f-${index}`}><circle className="chart-point-secondary" cx={point.x} cy={point.y} r="4" /><title>{labels[index % labels.length]} · FSH {point.value} IU/L (reported)</title></g>)}
+        {paths.first.map((point, index) => <g key={`a-${index}`}><circle className="chart-point-primary" cx={point.x} cy={point.y} r="4" /><title>{`${labels[index % labels.length]} · AMH ${point.value} ng/mL (reported)`}</title></g>)}
+        {paths.second.map((point, index) => <g key={`f-${index}`}><circle className="chart-point-secondary" cx={point.x} cy={point.y} r="4" /><title>{`${labels[index % labels.length]} · FSH ${point.value} IU/L (reported)`}</title></g>)}
         {labels.map((label, index) => <text key={label} textAnchor="middle" x={75 + (index * 110)} y="216">{label}</text>)}
       </svg>
       <div className="trend-legend">

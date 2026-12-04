@@ -23,9 +23,14 @@ def make_change_summary(observations: list[dict[str, Any]]) -> list[str]:
     samples: dict[tuple[str, str], list[tuple[str, float]]] = {}
     for observation in observations:
         for scope, entries in observation.get("data", {}).items():
-            if scope != "labs" or not isinstance(entries, list):
+            if scope != "labs":
                 continue
-            for result in entries:
+            results = entries.get("results", []) if isinstance(entries, dict) else entries
+            if not isinstance(results, list):
+                continue
+            for result in results:
+                if not isinstance(result, dict):
+                    continue
                 name = str(result.get("name", "")).strip().upper()
                 unit = str(result.get("unit", "")).strip()
                 value = result.get("value")
